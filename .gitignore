@@ -6,11 +6,5 @@ build/
 *.tbl
 game/
 d2game*/
-# Generated from the user's game files
-replay_names.tsv
-replay.json
 *.o
 *.log
-node_modules/
-__pycache__/
-.env

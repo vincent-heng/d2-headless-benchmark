@@ -4,6 +4,19 @@ This repository's own code is MIT (see LICENSE). It links against, but does not 
 
 | Component | License | How it is used |
 | :-- | :-- | :-- |
-| Redivivus, github.com/jaenster/redivivus, pinned commit 950fbe79b8ee (git submodule, not copied) | MIT ("Copyright (c) 2026 the Redivivus contributors") | Headless Diablo II 1.14d server library that the bot API reads and the example bot hosts. Check its own LICENSE and its upstream notices before you redistribute built binaries. |
+| Redivivus, github.com/jaenster/redivivus, pinned commit 950fbe79b8ee (git submodule, not copied) | MIT ("Copyright (c) 2026 the Redivivus contributors") | Headless Diablo II 1.14d server library. The benchmark hosts its games in one Redivivus server and reads player positions and frame counters from its structures. |
 
-Diablo II is a trademark and copyright of Blizzard Entertainment. This project contains no game files, no extracted game data and no Blizzard assets; you must provide your own legitimate Diablo II + Lord of Destruction 1.14d files. This project is not affiliated with or endorsed by Blizzard.
+## Redivivus and Blizzard's code
+
+Redivivus describes itself as the shipped Diablo II `Game.exe` recovered as C++ source, that is, a decompilation of Blizzard's program. The MIT license of Redivivus is a grant from its authors and cannot grant any right in Blizzard's underlying code. Therefore:
+
+- This repository references Redivivus only as a submodule and contains none of its source.
+- Programs built from this repository link that decompilation. **Do not distribute built binaries.**
+- Use this project for offline research, on a private server running on your own machine. **Never use it on Battle.net**, or on any server or service whose terms forbid automation.
+- If the upstream Redivivus repository disappears, the pinned commit can no longer be fetched by `git submodule update`. Any copy of that commit still works through `REDIVIVUS_SRC` (see the README).
+
+## Game files and trademarks
+
+This project contains no game files, no data extracted from them and no Blizzard assets. You must provide your own legitimate Diablo II and Lord of Destruction 1.14d files.
+
+Diablo II and Lord of Destruction are trademarks of Blizzard Entertainment. This project is not affiliated with or endorsed by Blizzard. Nothing here is legal advice.
