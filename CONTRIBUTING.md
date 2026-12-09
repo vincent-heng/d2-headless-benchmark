@@ -10,7 +10,7 @@ See the README for the build. Before sending a change:
 scripts/test.sh                        # unit tests (no engine, no game files)
 scripts/build.sh                       # must build without warnings
 scripts/run_bench.sh 1 2 20            # with your own game files in D2_MPQ_DIR: expect bad=0
-shellcheck scripts/*.sh
+shellcheck scripts/*.sh                # ShellCheck 0.12.0, settings in .shellcheckrc
 ```
 
 CI runs the first two and shellcheck (`.github/workflows/ci.yml`). Benchmark runs need game files, so they only run on your machine; say in the pull request that one passed.
