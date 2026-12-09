@@ -1,6 +1,6 @@
 # d2-headless-benchmark
 
-Density and soak benchmark for a headless Diablo II 1.14d server built on [Redivivus](https://github.com/jaenster/redivivus) (pinned at commit 950fbe79b8ee, MIT, git submodule). Companion of [d2-headless-bot-api](https://github.com/vincent-heng/d2-headless-bot-api), which uses the same engine to run bots.
+Density and soak benchmark for a headless Diablo II 1.14d server built on [Redivivus](https://github.com/jaenster/redivivus) (pinned at commit [950fbe79b8ee](https://github.com/jaenster/redivivus/tree/950fbe79b8ee10aa04290e4350037ca3a936b389), MIT, git submodule). Companion of [d2-headless-bot-api](https://github.com/vincent-heng/d2-headless-bot-api), which uses the same engine to run bots.
 
 `bench` hosts N games in one server process. Each game has one character that joins, walks a few cells and leaves, in a loop, optionally at a faster-than-real-time engine frame rate. At the end it prints one `[bench]` line with CPU, memory, frame rate and run counts. `run_bench.sh` starts several processes in parallel and `density.sh` sums them up, to find how many games one machine can host. See [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) for what is measured and sample results.
 
