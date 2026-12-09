@@ -64,3 +64,28 @@ CPU is in percent of one core: 224 games used about 1.5 of the 16 hardware threa
 | 8 x 7 | 56 | 852.0 to 865.7 | 7.8 to 8.2% | 560 | 0 |
 
 One game reaches the 1000 frames/s cap. Seven games in one process share the pump passes and reach about 860 frames/s each, about 35 times real time. The CPU figures stay low because the pump sleeps 0.3 ms between passes; it is limited by those passes, not by the CPU. More processes did not slow each other down at this size.
+
+## Kills scenario
+
+`scripts/run_kills.sh` measures a bot that plays instead of a character that walks. What runs, and the settings, are in the README ([Kills scenario](../README.md#kills-scenario)); this section says what the figures mean.
+
+- **The task.** The example bot of d2-headless-bot-api (`BOT_STAGE=R`, `BOT_RUNS=1`, `BOT_KILLS=20`) hosts the server in its own process, joins with a level 1 Barbarian, walks from the Rogue Encampment to Blood Moor, explores it, fights, and leaves once 20 monsters are dead. Monsters do not respawn within a game, so the task depends on the map: the seed of each run is fixed, and the same seeds are used at every speed.
+- **Wall time** is the whole process, from `exec` to exit, so it includes the server start and the join (about 3 s). At x18 that fixed part is a third of the figure.
+- **CPU time and peak memory** come from the kernel's accounting for the child process (`wait4`, `ru_utime`, `ru_stime`, `ru_maxrss`), read by `build/measure`. No sampling is involved.
+- **Failures** are counted by cause (`timeout`, `crash`, `bot_fail`, `short`, `no_report`) and a failed run never enters the means. A run that reaches fewer kills than asked is a failure, however fast.
+- **Speed.** The presets set the bot's `BOT_FPS` and `BOT_PUMP_MS` (frame rate and pump time, see the bot API's `docs/SPEED.md`). Their names are approximate: the game time of a run varies from one run to the next (the same seed gives the same map, not the same fights), so only the means over several runs are comparable.
+- **One process at a time.** These figures are the cost of one game with one playing bot. For the cost of many idle games, use `bench` and `density.sh`.
+
+### Sample results
+
+Machine: AMD Ryzen 7 5800H (8 cores, 16 threads), Ubuntu on WSL 2 (kernel 6.18), clang 21.1.8. Redivivus 950fbe79b8ee, bot API 754f7f1, `saves/Barbarian.d2s`, 20 kills, seeds 12345 to 12347, 2026-12-09.
+
+`scripts/run_kills.sh x1,x10,x18 3`
+
+| Speed | Runs OK | Wall, mean (min to max) | CPU, mean | CPU over wall | Peak RSS | Kills per second |
+| :-- | :-- | :-- | --: | --: | --: | --: |
+| x1 | 3 of 3 | 103.2 s (80.7 to 119.3) | 1.0 s | 1.0% | 19.3 MB | 0.19 |
+| x10 | 3 of 3 | 12.8 s (9.4 to 17.0) | 0.8 s | 6.2% | 19.2 MB | 1.56 |
+| x18 | 3 of 3 | 8.6 s (6.2 to 10.9) | 0.6 s | 7.4% | 19.2 MB | 2.33 |
+
+A playing bot costs about 19 MB and 1 second of CPU per 20 kills at any speed: speeding up the game shortens the wall time and raises the share of a core it uses (1% to 7%), without changing the total work much. Three runs per speed is a small sample; repeat more before comparing machines.

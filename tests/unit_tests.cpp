@@ -6,6 +6,7 @@
 #include <vector>
 
 #include "bench_config.h"
+#include "measure_report.h"
 
 static int g_failures = 0, g_checks = 0;
 #define CHECK(cond)                                                                  \
@@ -94,10 +95,28 @@ static void testNames() {
     }
 }
 
+static void testMeasureReport() {
+    MeasureResult r;
+    r.wall = 12.3456;
+    r.user = 1.2;
+    r.sys = 0.3;
+    r.maxRssKb = 19456;
+    CHECK(formatReport(r) == "wall=12.346 user=1.200 sys=0.300 cpu=1.500 maxrss_kb=19456 exit=0 signal=0 timeout=0");
+    CHECK(measureExitCode(r) == 0);
+    r.exitCode = 3;
+    CHECK(measureExitCode(r) == 3 && formatReport(r).find("exit=3 signal=0") != std::string::npos);
+    r.exitCode = 0;
+    r.signal = 9;
+    CHECK(measureExitCode(r) == 137 && formatReport(r).find("signal=9") != std::string::npos);
+    r.timedOut = true;  // the time limit wins over the signal that enforced it
+    CHECK(measureExitCode(r) == 124 && formatReport(r).find("timeout=1") != std::string::npos);
+}
+
 int main() {
     testConfig();
     testSave();
     testNames();
+    testMeasureReport();
     printf("%d checks, %d failures\n", g_checks, g_failures);
     return g_failures ? 1 : 0;
 }
