@@ -1,4 +1,4 @@
-# d2-server-bench
+# d2-headless-benchmark
 
 Density and soak benchmark for a headless Diablo II 1.14d server built on [Redivivus](https://github.com/jaenster/redivivus) (pinned at commit 950fbe79b8ee, MIT, git submodule). Companion of [d2-headless-bot-api](https://github.com/vincent-heng/d2-headless-bot-api), which uses the same engine to run bots.
 
@@ -19,7 +19,7 @@ Linux or WSL Ubuntu. Tested with Ubuntu on WSL 2, clang 21.1.8, CMake 4.2.3 and 
 
 ```sh
 sudo apt install clang lld cmake ninja-build git
-git clone --recursive https://github.com/vincent-heng/d2-server-bench.git && cd d2-server-bench
+git clone --recursive https://github.com/vincent-heng/d2-headless-benchmark.git && cd d2-headless-benchmark
 scripts/build_redivivus.sh     # the pinned engine, out of tree in build/redivivus (2 to 6 minutes)
 scripts/build.sh               # build/bench
 scripts/test.sh                # unit tests, no engine and no game files
